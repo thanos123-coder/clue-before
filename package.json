@@ -1,0 +1,19 @@
+{
+  "name": "clue-before",
+  "version": "0.2.0",
+  "description": "Find routes through a branching manuscript where a scene relies on information the reader has yet to learn.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "clue-before": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

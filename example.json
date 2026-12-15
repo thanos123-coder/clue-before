@@ -1,0 +1,52 @@
+{
+  "scenes": [
+    {
+      "scene": "Entry",
+      "requires": "",
+      "teaches": "Case"
+    },
+    {
+      "scene": "Cellar",
+      "requires": "",
+      "teaches": "Key"
+    },
+    {
+      "scene": "Trial",
+      "requires": "Case | Key",
+      "teaches": "Verdict"
+    },
+    {
+      "scene": "Draft ending",
+      "requires": "Verdict",
+      "teaches": ""
+    }
+  ],
+  "choices": [
+    {
+      "from": "Entry",
+      "to": "Cellar",
+      "label": "Search the cellar"
+    },
+    {
+      "from": "Cellar",
+      "to": "Trial",
+      "label": "Bring evidence"
+    },
+    {
+      "from": "Entry",
+      "to": "Trial",
+      "label": "Hurry to court"
+    },
+    {
+      "from": "Trial",
+      "to": "Entry",
+      "label": "Replay"
+    }
+  ],
+  "settings": [
+    {
+      "start": "Entry",
+      "known": ""
+    }
+  ]
+}

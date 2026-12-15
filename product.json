@@ -1,0 +1,34 @@
+{
+  "name": "Clue Before",
+  "slug": "clue-before",
+  "job": "Find routes through a branching manuscript where a scene relies on information the reader has yet to learn.",
+  "category": "Creative production",
+  "color": "#874129",
+  "tint": "#fbe9da",
+  "story": "As an interactive fiction editor, you let readers bypass the cellar and go straight to the trial. A witness then mentions a key that only the cellar scene introduced. You need a reproducible path to that line before deciding where to add an alternative discovery.",
+  "tables": {
+    "scenes": "Each unique scene has requires and teaches lists of clue identifiers separated by pipes. Blank lists mean none. Requirements apply before teachings.",
+    "choices": "Each row links a from scene to a to scene and gives its choice label. Cycles are allowed.",
+    "settings": "One row gives the start scene and a pipe-separated known list of clues available on entry, optionally blank."
+  },
+  "method": "Search paths separately for each required clue. Start at the opening and follow choices breadth first, stopping that path when the clue is taught. Track visited scenes for this clue to terminate cycles. Save one shortest witness per unmet requirement and check reachability independently. Cap the product of clues and graph size at one million.",
+  "handoff": "Use gaps to replay the listed choices and find the missing clue. Reachability lists isolated scenes. Add an earlier teaching or remove a shortcut and rerun to see which routes survive.",
+  "limits": "All choices are considered available. Conditions, forgetting and hidden flags need explicit scene variants.",
+  "checks": "A clue learned on one branch leaves the bypass exposed. A scene teaching its own prerequisite still fails on first entry. A loop terminates.",
+  "pilot": "Replay a released chapter with a reader. Count confirmed continuity errors and routes impossible under actual game conditions.",
+  "review": {
+    "change": "Each first missing clue now includes a shortest route through the specific choice that exposed it.",
+    "guide": "Follow routeRows in repairs from the opening, using the numbered choices to reproduce the gap even if several choices share a label.",
+    "test": "Two identical cellar exits lead to distinct routes 1 → 2 and 1 → 5, while the direct bypass uses row 3.",
+    "limit": "Repair previews share 200,000 steps. When a path does not fit, its length and final choice remain visible."
+  },
+  "upgrade": {
+    "table": "repairs",
+    "title": "Find the first missing clue",
+    "guide": "Review each choice that can lead to the first unmet requirement for a clue. Follow the choice row when labels repeat. A blank choice row with an opening action means the reader needs that clue before the story begins.",
+    "example": "Hurry to court in row 3 reaches Trial without Key. Search the cellar needs no repair.",
+    "change": "A repair list now includes every choice that can cause a first unmet requirement, alongside the shortest witness paths.",
+    "limit": "Choices are assumed available and knowledge permanent. The list identifies its cutoff if it exceeds 50,000 repairs."
+  },
+  "tip": "Use the choice row numbers to replay a missed clue. Two choices with identical wording in the same scene can lead to different destinations."
+}

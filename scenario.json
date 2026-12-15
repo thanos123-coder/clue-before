@@ -1,0 +1,80 @@
+{
+  "title": "Readers skip straight to the ending",
+  "note": "A new choice leads directly from Entry to Draft ending. Readers can arrive without Verdict in one step, alongside the existing Key gap at Trial.",
+  "input": {
+    "scenes": [
+      {
+        "scene": "Entry",
+        "requires": "",
+        "teaches": "Case"
+      },
+      {
+        "scene": "Cellar",
+        "requires": "",
+        "teaches": "Key"
+      },
+      {
+        "scene": "Trial",
+        "requires": "Case | Key",
+        "teaches": "Verdict"
+      },
+      {
+        "scene": "Draft ending",
+        "requires": "Verdict",
+        "teaches": ""
+      }
+    ],
+    "choices": [
+      {
+        "from": "Entry",
+        "to": "Cellar",
+        "label": "Search the cellar"
+      },
+      {
+        "from": "Cellar",
+        "to": "Trial",
+        "label": "Bring evidence"
+      },
+      {
+        "from": "Entry",
+        "to": "Trial",
+        "label": "Hurry to court"
+      },
+      {
+        "from": "Trial",
+        "to": "Entry",
+        "label": "Replay"
+      },
+      {
+        "from": "Entry",
+        "to": "Draft ending",
+        "label": "Skip to the ending"
+      }
+    ],
+    "settings": [
+      {
+        "start": "Entry",
+        "known": ""
+      }
+    ]
+  },
+  "table": "gaps",
+  "expected": [
+    {
+      "scene": "Trial",
+      "clue": "Key",
+      "steps": 1,
+      "route": "Entry → Trial",
+      "choices": "Hurry to court",
+      "choiceRows": "3"
+    },
+    {
+      "scene": "Draft ending",
+      "clue": "Verdict",
+      "steps": 1,
+      "route": "Entry → Draft ending",
+      "choices": "Skip to the ending",
+      "choiceRows": "5"
+    }
+  ]
+}
